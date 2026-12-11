@@ -28,7 +28,7 @@ uv run ruff format --check .
 ```
 ├── .github/
 │   ├── workflows/
-│   │   ├── ci.yml              # Ruff + mypy + pytest
+│   │   ├── ci.yml              # Ruff + mypy + pytest + ワークフロー検査
 │   │   ├── python-security.yml # → security-base (pip-audit + bandit)
 │   │   └── secret-scan.yml     # → security-base (Trivy)
 │   └── dependabot.yml
@@ -45,9 +45,9 @@ uv run ruff format --check .
 
 | ワークフロー | 内容 | 参照先 |
 |---|---|---|
-| CI | Ruff, mypy, pytest | ローカル |
-| Python Security | pip-audit, bandit | [security-base](https://github.com/y-maeda1116/security-base) |
-| Secret Scan | Trivy | [security-base](https://github.com/y-maeda1116/security-base) |
+| CI | Ruff, mypy, pytest (カバレッジ 80% 以上), ワークフロー検査 (SHA ピン留め) | ローカル / [security-base](https://github.com/y-maeda1116/security-base) |
+| Python Security | pip-audit, bandit (PR・push・週次) | [security-base](https://github.com/y-maeda1116/security-base) |
+| Secret Scan | Trivy (PR・push・週次) | [security-base](https://github.com/y-maeda1116/security-base) |
 | Dependabot | GitHub Actions 週次更新 | ローカル |
 
 ## 開発ツール

@@ -20,10 +20,27 @@ target-version = "py313"
 line-length = 88
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "N", "UP", "B", "A", "SIM"]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "A",    # flake8-builtins
+    "SIM",  # flake8-simplify
+    "C4",   # flake8-comprehensions
+    "S",    # flake8-bandit (security)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# テストでは assert と、ダミーのパスワード文字列を許可する
+"tests/**/*.py" = ["S101", "S106"]
 
 [tool.mypy]
 strict = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "--cov=python_template_base --cov-report=term-missing --cov-fail-under=80"
