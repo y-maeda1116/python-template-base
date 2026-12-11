@@ -36,3 +36,7 @@ jobs:
 
       - name: Run pytest
         run: uv run pytest
+
+  # ワークフロー自体の検査 (SHA ピン留め・シェルスクリプト)
+  workflow-lint:
+    uses: ./.github/workflows/reusable-workflow-lint.yml
