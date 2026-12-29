@@ -48,7 +48,7 @@ uv run ruff format --check .
 | CI | Ruff, mypy, pytest (カバレッジ 80% 以上), ワークフロー検査 (SHA ピン留め) | ローカル / [security-base](https://github.com/y-maeda1116/security-base) |
 | Python Security | pip-audit, bandit (PR・push・週次) | [security-base](https://github.com/y-maeda1116/security-base) |
 | Secret Scan | Trivy (PR・push・週次) | [security-base](https://github.com/y-maeda1116/security-base) |
-| Dependabot | GitHub Actions 週次更新 | ローカル |
+| Dependabot | GitHub Actions と pip の依存関係の更新 (平日は毎日) | ローカル |
 
 ## 開発ツール
 
